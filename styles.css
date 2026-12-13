@@ -251,3 +251,34 @@
 @media(prefers-reduced-motion:reduce){.screenshot-image-stage.is-zooming img{transition-duration:.01ms}}
 
 .project-note{margin-top:.9rem!important;padding:.75rem .9rem;border-left:3px solid var(--accent);background:var(--surface);color:var(--muted);font-size:.78rem!important}
+
+
+/* Certificate image preview and explicit open/preview actions */
+.certificate-image{position:relative;width:100%;padding:0;border:0;cursor:zoom-in}
+.certificate-image img{display:block;width:100%;height:100%;object-fit:cover}
+.certificate-image-hint{position:absolute;right:.55rem;bottom:.55rem;padding:.3rem .45rem;background:rgba(24,24,27,.82);color:#fff;font:.56rem var(--mono);opacity:0;transition:opacity .18s ease}
+.certificate-image:hover .certificate-image-hint,.certificate-image:focus-visible .certificate-image-hint{opacity:1}
+.certificate-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .85rem}
+.certificate-actions button,.certificate-actions a{padding:0;border:0;background:none;color:var(--accent);font:.62rem var(--mono);text-align:left;cursor:pointer}
+.certificate-actions button:hover,.certificate-actions a:hover{text-decoration:underline;text-underline-offset:3px}
+.certificate-lightbox{z-index:80}
+.certificate-preview-dialog{position:relative;width:min(92vw,1100px);max-height:92vh;background:var(--bg);color:var(--ink);border:1px solid var(--border);box-shadow:0 24px 70px rgba(0,0,0,.42)}
+.certificate-preview-header{padding:1rem 4.8rem 1rem 1.25rem;border-bottom:1px solid var(--border);font:.7rem var(--mono);color:var(--muted)}
+.certificate-preview-stage{display:grid;place-items:center;max-height:calc(92vh - 58px);padding:1rem;overflow:auto;background:var(--surface)}
+.certificate-preview-stage img{display:block;max-width:100%;max-height:calc(92vh - 90px);width:auto;height:auto;object-fit:contain;box-shadow:0 12px 28px rgba(0,0,0,.2)}
+@media(max-width:700px){.certificate-preview-dialog{width:calc(100% - .75rem);max-height:calc(100vh - .75rem)}.certificate-preview-stage{max-height:calc(100vh - 70px);padding:.55rem}.certificate-preview-stage img{max-height:calc(100vh - 100px)}}
+
+/* Keep the certificate actions balanced in a centered two-button row. */
+.certificate-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;justify-content:center;gap:.6rem}
+.certificate-actions button,.certificate-actions a{min-width:0;min-height:42px;display:flex;align-items:center;justify-content:center;padding:.55rem .4rem;border:1px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--bg));color:var(--accent);font-size:.58rem;line-height:1.25;text-align:center;text-decoration:none}
+.certificate-actions button:hover,.certificate-actions a:hover{background:var(--accent);color:#fff;text-decoration:none}
+
+/* Preserve readable action labels in the narrowest cards. */
+.certificate-actions button,.certificate-actions a{padding:.45rem .25rem;font-size:.5rem}
+@media(min-width:701px) and (max-width:900px){.certificate-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Give equal-width certificate actions enough room at compact viewport widths. */
+.certificate-actions{margin-inline:-.35rem;gap:.4rem}
+.certificate-actions button,.certificate-actions a{font-size:.48rem;padding:.45rem .25rem}
+@media(min-width:701px) and (max-width:1000px){.certificate-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:701px) and (max-width:800px){.certificate-grid{grid-template-columns:1fr}}
